@@ -37,15 +37,15 @@ export default function LiveDemo({
 
   return (
     <section className="mx-auto mt-14 max-w-5xl md:mt-16" aria-label={`Demo en vivo de ${titulo}`}>
-      <div className="glass rounded-[1.75rem] p-2 md:p-2.5">
-        <div className="overflow-hidden rounded-[1.25rem] bg-white">
-          <div className="flex items-center gap-3 border-b border-black/10 bg-card px-4 py-2.5">
+      <div className="border border-fg/10 bg-card p-1.5 md:p-2">
+        <div className="overflow-hidden bg-white">
+          <div className="flex items-center gap-3 border-b border-fg/10 bg-card px-4 py-2.5">
             <span aria-hidden="true" className="hidden gap-1.5 sm:flex">
               <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
             </span>
-            <span className="min-w-0 flex-1 truncate rounded-full bg-white/80 px-4 py-1.5 text-center font-mono text-[11px] text-muted">
+            <span className="min-w-0 flex-1 truncate bg-fg/[0.04] px-4 py-1.5 text-center font-mono text-[11px] text-muted">
               {dominio}
             </span>
           </div>
@@ -67,7 +67,7 @@ export default function LiveDemo({
             ref={botonRef}
             type="button"
             onClick={() => setAbierta(true)}
-            className="pressable glass inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium hover:border-white"
+            className="pressable inline-flex h-10 items-center gap-2 border border-fg/25 px-5 text-sm font-medium hover:border-fg"
           >
             <LuMaximize2 aria-hidden="true" className="h-4 w-4" />
             Pantalla completa
@@ -77,7 +77,7 @@ export default function LiveDemo({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="pressable glass inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium hover:border-white"
+          className="pressable inline-flex h-10 items-center gap-2 border border-fg/25 px-5 text-sm font-medium hover:border-fg"
         >
           Nueva pestaña
           <LuArrowUpRight aria-hidden="true" className="h-4 w-4" />
@@ -97,7 +97,7 @@ export default function LiveDemo({
               ref={cerrarRef}
               type="button"
               onClick={() => setAbierta(false)}
-              className="pressable inline-flex h-9 items-center gap-1.5 rounded-full bg-bg px-4 text-sm font-medium text-fg"
+              className="pressable inline-flex h-9 items-center gap-1.5 bg-bg px-4 text-sm font-medium text-fg"
             >
               Cerrar
               <LuX aria-hidden="true" className="h-4 w-4" />

@@ -13,7 +13,7 @@ export default function Proyectos() {
     <>
       <Nav />
       <main>
-        <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8">
+        <div className="mx-auto max-w-[90rem] px-6 pt-8 md:px-10">
           <Link href="/" className="text-sm text-muted hover:text-fg">
             ← Volver al inicio
           </Link>

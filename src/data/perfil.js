@@ -1,16 +1,27 @@
 export const perfil = {
   nombre: "Ian Tapia",
   rol: "Systems Engineering student · AI & Full Stack",
+  lema: "Convierto procesos en productos que funcionan solos.",
   bio: "Construyo productos con IA de punta a punta: desde el modelo hasta la interfaz y el despliegue. He aplicado tecnología en salud, finanzas, retail, movilidad y sector público.",
   ubicacion: "Perú",
   email: "iantapia1104@gmail.com",
   cv: "/proyectos/cv-iantapia.pdf",
   foto: "/proyectos/ian.jpg",
+  // Versión procesada para el hero (duotono, generada desde ian.jpg)
+  fotoHero: "/proyectos/ian-hero.png",
   links: {
     github: "https://github.com/IanT1112",
     linkedin: "https://www.linkedin.com/in/ian-tapia-144736210",
   },
 };
+
+// Lo que hago: aparece en la franja inferior del hero.
+export const especialidades = [
+  { titulo: "Automatizaciones", detalle: "Flujos que trabajan solos" },
+  { titulo: "Full Stack", detalle: "Del modelo a la interfaz" },
+  { titulo: "DevOps", detalle: "Cloud, IaC y observabilidad" },
+  { titulo: "Data", detalle: "Modelos, análisis y dashboards" },
+];
 
 export const sobreMi = {
   titulo: "Aprendo construyendo.",

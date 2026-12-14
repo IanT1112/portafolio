@@ -3,12 +3,12 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { LuCheck, LuCopy, LuDownload, LuMail } from "react-icons/lu";
+import { LuArrowUpRight, LuCheck, LuCopy, LuDownload, LuMail } from "react-icons/lu";
 import Reveal from "./Reveal";
 import { perfil } from "@/data/perfil";
 
 const fieldClass =
-  "w-full rounded-xl glass-soft px-4 py-3 text-base text-fg placeholder:text-muted/70 transition-[border-color] duration-150 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-strong md:text-sm";
+  "w-full border-0 border-b border-fg/25 bg-transparent px-0 py-3 text-base text-fg placeholder:text-muted/70 transition-[border-color] duration-150 focus:border-fg focus:outline-none md:text-sm";
 
 export default function Contact() {
   const [copiado, setCopiado] = useState(false);
@@ -53,29 +53,28 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contacto" className="border-t border-line">
-      <Reveal className="mx-auto grid max-w-6xl gap-14 px-5 py-20 md:grid-cols-2 md:gap-16 md:px-8 md:py-28">
+    <section id="contacto">
+      <Reveal className="mx-auto grid max-w-[90rem] gap-14 px-5 py-14 md:grid-cols-[1.1fr_1fr] md:gap-16 md:px-10 md:py-20 lg:gap-24">
         <div className="reveal-item">
-          <p className="text-sm font-medium text-strong">Contacto</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
-            Hablemos.
+          <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] md:text-8xl">
+            Hablemos<span className="text-strong">.</span>
           </h2>
           <p className="mt-4 max-w-md text-base leading-7 text-muted">
-            Busco prácticas y roles trainee en IA, Full Stack, Datos o DevOps.
+            Creo soluciones inteligentes para empresas que quieren trabajar de forma más inteligente.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-2">
             <a
               href={`mailto:${perfil.email}`}
-              className="inline-flex items-center gap-2 text-lg font-medium tracking-tight hover:text-strong md:text-xl"
+              className="inline-flex min-w-0 items-center gap-2 break-all text-lg font-medium tracking-tight hover:text-strong md:text-xl"
             >
-              <LuMail aria-hidden="true" className="h-5 w-5" />
+              <LuMail aria-hidden="true" className="h-5 w-5 shrink-0" />
               {perfil.email}
             </a>
             <button
               type="button"
               onClick={copiarEmail}
-              className="pressable inline-flex h-9 items-center gap-1.5 rounded-full glass-soft px-3 text-xs font-medium text-muted hover:border-fg/30 hover:text-fg"
+              className="pressable inline-flex h-9 items-center gap-1.5 border border-fg/20 px-3 text-xs font-medium text-muted hover:border-fg hover:text-fg"
             >
               {copiado ? (
                 <LuCheck aria-hidden="true" className="h-3.5 w-3.5 text-strong" />
@@ -86,16 +85,22 @@ export default function Contact() {
             </button>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-3">
+          <ul className="mt-10 border-t border-line">
             {enlaces.map(({ label, href, Icon, externo }) => (
-              <li key={label}>
+              <li key={label} className="border-b border-line">
                 <a
                   href={href}
                   {...(externo && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="pressable inline-flex h-11 items-center gap-2 rounded-full glass px-5 text-sm font-medium hover:border-white"
+                  className="group flex items-center justify-between py-4 text-base font-medium"
                 >
-                  <Icon aria-hidden="true" className="h-4 w-4" />
-                  {label}
+                  <span className="inline-flex items-center gap-3">
+                    <Icon aria-hidden="true" className="h-4 w-4 text-muted" />
+                    {label}
+                  </span>
+                  <LuArrowUpRight
+                    aria-hidden="true"
+                    className="h-4 w-4 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
+                  />
                 </a>
               </li>
             ))}
@@ -104,7 +109,7 @@ export default function Contact() {
 
         <form
           onSubmit={onSubmit}
-          className="reveal-item flex flex-col gap-5 rounded-2xl glass p-6 md:p-8"
+          className="reveal-item flex flex-col gap-7 border-t border-fg pt-6 md:pt-8"
           style={{ "--d": "80ms" }}
         >
           <p className="text-sm text-muted">¿Prefieres escribir aquí? Te respondo al correo que dejes.</p>
@@ -142,7 +147,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={estado === "enviando"}
-            className="pressable inline-flex h-12 items-center justify-center rounded-full bg-fg px-6 text-sm font-medium text-bg hover:bg-fg/85 disabled:opacity-60"
+            className="pressable inline-flex h-12 items-center justify-center bg-fg px-6 text-sm font-medium text-bg hover:bg-fg/85 disabled:opacity-60"
           >
             {estado === "enviando" ? "Enviando…" : "Enviar mensaje"}
           </button>

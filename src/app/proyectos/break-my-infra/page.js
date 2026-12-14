@@ -165,8 +165,7 @@ export default function BreakMyInfra() {
       <Reveal as="section" className="mt-24 md:mt-28">
         <div className="reveal-item grid gap-8 md:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="text-sm font-medium text-strong">Resumen</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">Un laboratorio abierto al público</h2>
+            <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">Un laboratorio abierto al público</h2>
           </div>
           <div className="space-y-4 text-base leading-7 text-muted">
             <p>
@@ -184,7 +183,7 @@ export default function BreakMyInfra() {
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {metricas.map((m, i) => (
             <li key={m.label} className="reveal-item" style={revealDelay(i + 1)}>
-              <div className="glass h-full rounded-2xl p-6">
+              <div className="h-full border-t border-fg pt-6">
                 <p className="text-4xl font-semibold tracking-tight">{m.valor}</p>
                 <p className="mt-2 text-sm leading-6 text-muted">{m.label}</p>
               </div>
@@ -226,7 +225,7 @@ export default function BreakMyInfra() {
         <ul className="grid gap-4 lg:grid-cols-3">
           {escenarios.map((e, i) => (
             <li key={e.titulo} className="reveal-item" style={revealDelay(i + 1)}>
-              <article className="glass h-full rounded-2xl p-6">
+              <article className="h-full border-t border-fg pt-6">
                 <h3 className="text-lg font-semibold tracking-tight">{e.titulo}</h3>
                 <p className="mt-5 text-xs font-medium uppercase tracking-wider text-strong">Qué ocurre por dentro</p>
                 <p className="mt-2 text-sm leading-6 text-muted">{e.dentro}</p>
@@ -270,7 +269,7 @@ export default function BreakMyInfra() {
         <ul className="grid gap-4 sm:grid-cols-3">
           {costos.map((c, i) => (
             <li key={c.label} className="reveal-item" style={revealDelay(i + 1)}>
-              <div className="glass h-full rounded-2xl p-6">
+              <div className="h-full border-t border-fg pt-6">
                 <p className="text-4xl font-semibold tracking-tight">{c.valor}</p>
                 <p className="mt-2 text-sm leading-6 text-muted">{c.label} · al mes</p>
               </div>
@@ -280,7 +279,7 @@ export default function BreakMyInfra() {
         <ul className="reveal-item mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
           {medidasCosto.map((m) => (
             <li key={m} className="flex items-start gap-3 text-sm leading-6 text-muted">
-              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-fg" />
               {m}
             </li>
           ))}

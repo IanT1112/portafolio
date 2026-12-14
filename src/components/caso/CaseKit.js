@@ -8,17 +8,17 @@ import Reveal from "../Reveal";
 import { revealDelay } from "../revealDelay";
 
 /* Kit compartido de las páginas de detalle de proyecto.
-   Mismo sistema visual que la home: fondo gris + vidrio, negro para texto
-   y botones secundarios, naranja para la acción principal, rojo para acentos. */
+   Mismo sistema visual que la home: fondo crema, líneas y tablas en vez de
+   cajas redondeadas, tinta para las acciones y naranja solo como acento. */
 
 export function CaseLayout({ children }) {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-6xl px-5 pb-10 pt-10 md:px-8 md:pt-14">
+      <main className="mx-auto max-w-7xl px-5 pb-10 pt-10 md:px-8 md:pt-14">
         <Link
           href="/proyectos"
-          className="pressable glass-soft inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium hover:border-white"
+          className="pressable inline-flex h-9 items-center gap-2 border border-fg/20 px-4 text-sm font-medium hover:border-fg"
         >
           <LuArrowLeft aria-hidden="true" className="h-4 w-4" />
           Proyectos
@@ -44,7 +44,7 @@ export function CaseLayout({ children }) {
 export function CaseHeader({ eyebrow, titulo, descripcion, children }) {
   return (
     <header className="hero-enter mt-12 md:mt-16">
-      <p className="text-sm font-medium text-strong">{eyebrow}</p>
+      <p className="text-sm font-medium text-muted">{eyebrow}</p>
       <h1 className="mt-4 max-w-4xl text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
         {titulo}
       </h1>
@@ -57,9 +57,9 @@ export function CaseHeader({ eyebrow, titulo, descripcion, children }) {
 }
 
 const BOTON = {
-  primary: "bg-accent text-accent-fg hover:bg-accent/90",
-  dark: "bg-fg text-bg hover:bg-fg/85",
-  glass: "glass hover:border-white",
+  primary: "bg-fg text-bg hover:bg-fg/85",
+  dark: "border border-fg/25 hover:border-fg",
+  glass: "border border-fg/25 hover:border-fg",
 };
 
 export function CaseButton({ href, variant = "primary", github = false, children }) {
@@ -68,7 +68,7 @@ export function CaseButton({ href, variant = "primary", github = false, children
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`pressable inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium ${BOTON[variant]}`}
+      className={`pressable inline-flex h-12 items-center gap-2 px-6 text-sm font-medium ${BOTON[variant]}`}
     >
       {github && <FaGithub aria-hidden="true" className="h-4 w-4" />}
       {children}
@@ -82,8 +82,8 @@ export function CaseButton({ href, variant = "primary", github = false, children
 export function CasePill({ icon, children, oscuro = false }) {
   return (
     <span
-      className={`inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium ${
-        oscuro ? "bg-fg text-bg" : "glass"
+      className={`inline-flex h-12 items-center gap-2 px-6 text-sm font-medium ${
+        oscuro ? "bg-fg text-bg" : "border border-fg/15 text-muted"
       }`}
     >
       {icon}
@@ -95,8 +95,8 @@ export function CasePill({ icon, children, oscuro = false }) {
 export function CaseFigure({ src, alt, width, height, priority = false, className = "max-w-5xl" }) {
   return (
     <figure className={`mx-auto mt-14 md:mt-16 ${className}`}>
-      <div className="glass rounded-[1.75rem] p-2 md:p-2.5">
-        <div className="overflow-hidden rounded-[1.25rem] bg-white/40">
+      <div className="border border-fg/10 bg-card p-1.5 shadow-[0_24px_50px_-30px_rgb(18_24_19/0.4)] md:p-2">
+        <div className="overflow-hidden bg-white">
           <Image
             src={src}
             alt={alt}
@@ -117,8 +117,7 @@ export function CaseSection({ eyebrow, titulo, descripcion, children }) {
     <Reveal as="section" className="mt-24 md:mt-28">
       <div className="reveal-item grid gap-4 md:grid-cols-[1fr_400px] md:items-end">
         <div>
-          <p className="text-sm font-medium text-strong">{eyebrow}</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">{titulo}</h2>
+          <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">{titulo}</h2>
         </div>
         {descripcion && <p className="text-sm leading-6 text-muted">{descripcion}</p>}
       </div>
@@ -135,7 +134,7 @@ export function StackCards({ bloques, cols = "sm:grid-cols-2 lg:grid-cols-3" }) 
     <ul className={`grid gap-4 ${cols}`}>
       {bloques.map((b, i) => (
         <li key={b.titulo} className="reveal-item" style={revealDelay(i + 1)}>
-          <article className="glass h-full rounded-2xl p-6">
+          <article className="h-full border-t border-fg pt-6">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-medium uppercase tracking-wider text-strong">{b.titulo}</h3>
               <span className="font-mono text-xs text-muted">{numero(i)}</span>
@@ -143,7 +142,7 @@ export function StackCards({ bloques, cols = "sm:grid-cols-2 lg:grid-cols-3" }) 
             <ul className="mt-5 space-y-2.5">
               {b.items.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm leading-6">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-fg" />
                   {item}
                 </li>
               ))}
@@ -161,9 +160,9 @@ export function FeatureCards({ bloques, cols = "md:grid-cols-2" }) {
     <ul className={`grid gap-4 ${cols}`}>
       {bloques.map((b, i) => (
         <li key={b.titulo} className="reveal-item" style={revealDelay(i + 1)}>
-          <article className="glass h-full rounded-2xl p-6">
+          <article className="h-full border-t border-fg pt-6">
             <div className="flex items-center gap-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-fg font-mono text-xs text-bg">
+              <span className="grid h-10 w-10 shrink-0 place-items-center border border-fg font-mono text-xs">
                 {numero(i)}
               </span>
               <h3 className="text-lg font-semibold tracking-tight">{b.titulo}</h3>
@@ -189,7 +188,7 @@ export function StepCards({ pasos, cols = "md:grid-cols-2" }) {
     <ol className={`grid gap-4 ${cols}`}>
       {pasos.map((p, i) => (
         <li key={p.titulo} className="reveal-item" style={revealDelay(i + 1)}>
-          <article className="glass h-full rounded-2xl p-6">
+          <article className="h-full border-t border-fg pt-6">
             <span className="font-mono text-xs text-strong">{p.num ?? numero(i)}</span>
             <h3 className="mt-4 text-lg font-semibold tracking-tight">{p.titulo}</h3>
             <p className="mt-2 text-sm leading-6 text-muted">{p.desc}</p>
@@ -204,7 +203,7 @@ export function StepCards({ pasos, cols = "md:grid-cols-2" }) {
 export function ResultPanel({ eyebrow = "Resultado", titulo = "Lo que demuestra", items }) {
   return (
     <Reveal as="section" className="mt-24 md:mt-28">
-      <div className="reveal-item grid gap-8 rounded-[1.75rem] bg-fg p-6 text-bg md:grid-cols-[280px_1fr] md:p-10">
+      <div className="reveal-item grid gap-8 bg-fg p-6 text-bg md:grid-cols-[280px_1fr] md:p-10">
         <div>
           <p className="text-sm font-medium text-accent">{eyebrow}</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight">{titulo}</h2>
@@ -213,7 +212,7 @@ export function ResultPanel({ eyebrow = "Resultado", titulo = "Lo que demuestra"
           {items.map((item) => (
             <li
               key={item}
-              className="rounded-2xl border border-white/12 bg-white/[0.06] p-5 text-sm leading-6 text-bg/85"
+              className="border-t border-bg/20 pt-4 text-sm leading-6 text-bg/80"
             >
               {item}
             </li>

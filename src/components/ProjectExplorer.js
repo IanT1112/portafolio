@@ -6,6 +6,7 @@ import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
 import { revealDelay } from "./revealDelay";
 import RubroIcon from "./RubroIcon";
+import SectionHeader from "./SectionHeader";
 import { proyectos, proyectosDeRubro, rubroPorId, rubros } from "@/data/proyectos";
 
 /**
@@ -84,78 +85,84 @@ export default function ProjectExplorer({ showIndustries = true, headingLevel = 
   return (
     <>
       {showIndustries && (
-        <section id="rubros" className="border-t border-line">
-          <Reveal className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-            <div className="reveal-item max-w-2xl">
-              <p className="text-sm font-medium text-strong">Rubros</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
-                Dónde he aplicado tecnología.
-              </h2>
-              <p className="mt-4 text-base leading-7 text-muted">
-                Elige un rubro para ver sus proyectos.
-              </p>
-            </div>
+        <section id="rubros" className="border-b border-line">
+          <Reveal className="mx-auto max-w-[90rem] px-5 py-14 md:px-10 md:py-20">
+            <SectionHeader
+              titulo="Dónde he aplicado tecnología."
+              descripcion="Elige un rubro para filtrar los proyectos."
+            />
 
-            <ul className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {rubros.map((rubro, i) => {
-                const relacionados = proyectosDeRubro(rubro.id);
-                const seleccionado = activo === rubro.id;
-                return (
-                  <li key={rubro.id} className="reveal-item" style={revealDelay(i + 1)}>
-                    <button
-                      type="button"
-                      aria-pressed={seleccionado}
-                      onClick={() => alternar(rubro.id, { desplazar: true })}
-                      onPointerEnter={previsualizar(rubro.id)}
-                      onPointerLeave={limpiarPreview}
-                      className={`pressable flex h-full w-full flex-col items-start rounded-2xl border p-5 text-left ${
-                        seleccionado
-                          ? "border-accent bg-accent-soft"
-                          : "glass hover:border-white"
-                      }`}
-                    >
-                      <span className="flex w-full items-center justify-between">
-                        <span
-                          className={`grid h-10 w-10 place-items-center rounded-xl transition-colors duration-200 ${
-                            seleccionado ? "bg-accent text-accent-fg" : "bg-white/80 text-fg"
-                          }`}
-                        >
-                          <RubroIcon icono={rubro.icono} />
+            {/* Tabla de rubros: cada fila es un botón que filtra el carrusel */}
+            <div className="reveal-item mt-10" style={revealDelay(1)}>
+              <div
+                aria-hidden="true"
+                className="hidden grid-cols-[4rem_1.1fr_2fr_8rem_2rem] gap-6 border-b border-fg pb-3 text-xs font-medium uppercase tracking-wider text-muted md:grid"
+              >
+                <span>N°</span>
+                <span>Rubro</span>
+                <span>Proyectos</span>
+                <span className="text-right">Cantidad</span>
+                <span />
+              </div>
+              <ul>
+                {rubros.map((rubro, i) => {
+                  const relacionados = proyectosDeRubro(rubro.id);
+                  const seleccionado = activo === rubro.id;
+                  return (
+                    <li key={rubro.id} className="border-b border-line">
+                      <button
+                        type="button"
+                        aria-pressed={seleccionado}
+                        onClick={() => alternar(rubro.id, { desplazar: true })}
+                        onPointerEnter={previsualizar(rubro.id)}
+                        onPointerLeave={limpiarPreview}
+                        className={`group grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-1 px-2 py-5 text-left transition-colors duration-150 md:grid-cols-[4rem_1.1fr_2fr_8rem_2rem] md:gap-6 md:px-0 ${
+                          seleccionado ? "bg-fg/[0.06]" : "hover:bg-fg/[0.03]"
+                        }`}
+                      >
+                        <span className="font-mono text-xs text-muted md:pl-2">
+                          {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-mono text-xs text-muted">
+                        <span className="flex items-center gap-3 text-base font-semibold tracking-tight md:text-lg">
+                          <RubroIcon icono={rubro.icono} className="h-4 w-4 shrink-0 text-muted" />
+                          {rubro.nombre}
+                        </span>
+                        <span className="col-start-2 text-sm text-muted md:col-start-auto">
+                          {relacionados.map((p) => p.titulo).join(" · ")}
+                        </span>
+                        <span className="row-start-1 col-start-3 text-right font-mono text-xs text-muted md:col-start-auto md:row-start-auto">
                           {relacionados.length} {relacionados.length === 1 ? "proyecto" : "proyectos"}
                         </span>
-                      </span>
-                      <span className="mt-5 text-base font-semibold tracking-tight">{rubro.nombre}</span>
-                      <span className="mt-1 text-sm leading-6 text-muted">
-                        {relacionados.map((p) => p.titulo).join(" · ")}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                        <LuArrowRight
+                          aria-hidden="true"
+                          className={`hidden h-4 w-4 justify-self-end transition-transform duration-200 md:block ${
+                            seleccionado ? "rotate-90 text-fg" : "text-muted group-hover:translate-x-1"
+                          }`}
+                        />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </Reveal>
         </section>
       )}
 
-      <section id="proyectos" ref={seccionRef} className="border-t border-line">
-        <Reveal className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-          <div className="reveal-item flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-sm font-medium text-strong">Proyectos</p>
-              <Heading className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
-                Lo que he construido.
-              </Heading>
-            </div>
-
-            <div className="flex items-center gap-4">
+      <section id="proyectos" ref={seccionRef} className="border-b border-line">
+        <Reveal className="mx-auto max-w-[90rem] px-5 py-14 md:px-10 md:py-20">
+          <SectionHeader
+            as={Heading}
+            titulo="Lo que he construido."
+            descripcion="Productos reales, de la idea al despliegue: IA, datos, automatización e infraestructura."
+          >
+            <div className="mt-6 flex items-center justify-between gap-4">
               <p className="text-sm text-muted" aria-live="polite">
                 {filtro
                   ? `${visibles.length} de ${proyectos.length} en ${rubroPorId[filtro].nombre}`
                   : `${proyectos.length} proyectos`}
               </p>
-              <div className="hidden gap-2 md:flex">
+              <div className="hidden md:flex">
                 {[
                   [-1, "Proyecto anterior", LuArrowLeft, bordes.inicio],
                   [1, "Proyecto siguiente", LuArrowRight, bordes.fin],
@@ -167,18 +174,18 @@ export default function ProjectExplorer({ showIndustries = true, headingLevel = 
                     disabled={deshabilitado}
                     aria-label={label}
                     aria-controls="carrusel-proyectos"
-                    className="pressable grid h-10 w-10 place-items-center rounded-full border border-line hover:border-fg/40 disabled:pointer-events-none disabled:opacity-35"
+                    className="pressable grid h-11 w-11 place-items-center border border-fg/25 first:border-r-0 hover:bg-fg hover:text-bg disabled:pointer-events-none disabled:opacity-35"
                   >
                     <Icono aria-hidden="true" className="h-4 w-4" />
                   </button>
                 ))}
               </div>
             </div>
-          </div>
+          </SectionHeader>
 
-          {/* min-w-0: un fieldset no deja hacer overflow-x sin esto */}
+          {/* Filtros como pestañas. min-w-0: un fieldset no deja hacer overflow-x sin esto */}
           <fieldset
-            className="reveal-item no-scrollbar -mx-5 mt-8 flex min-w-0 gap-2 overflow-x-auto border-0 px-5 pb-1 md:mx-0 md:flex-wrap md:px-0"
+            className="reveal-item no-scrollbar -mx-5 mt-10 flex min-w-0 gap-1.5 overflow-x-auto border-0 px-5 md:mx-0 md:flex-wrap md:px-0"
             style={revealDelay(1)}
           >
             <legend className="sr-only">Filtrar por rubro</legend>
@@ -190,10 +197,10 @@ export default function ProjectExplorer({ showIndustries = true, headingLevel = 
                   type="button"
                   aria-pressed={seleccionado}
                   onClick={() => (r.id ? alternar(r.id) : setActivo(null))}
-                  className={`pressable h-9 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm ${
+                  className={`pressable h-9 shrink-0 whitespace-nowrap px-4 text-sm transition-colors duration-150 ${
                     seleccionado
-                      ? "border-fg bg-fg text-bg"
-                      : "border-line text-muted hover:border-fg/30 hover:text-fg"
+                      ? "bg-accent font-medium text-accent-fg"
+                      : "bg-accent-soft/60 text-fg/75 hover:bg-accent-soft hover:text-fg"
                   }`}
                 >
                   {r.nombre}
@@ -208,7 +215,7 @@ export default function ProjectExplorer({ showIndustries = true, headingLevel = 
             onScroll={actualizarBordes}
             tabIndex={0}
             aria-label="Carrusel de proyectos. Desliza o usa las flechas del teclado."
-            className="carousel no-scrollbar -mx-5 mt-8 flex gap-5 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0"
+            className="carousel no-scrollbar -mx-5 mt-10 flex gap-5 overflow-x-auto px-5 pb-6 md:mx-0 md:px-0"
           >
             {visibles.map((p, i) => (
               <li

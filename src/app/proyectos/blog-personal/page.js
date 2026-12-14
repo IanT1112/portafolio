@@ -106,10 +106,9 @@ export default function BlogPersonal() {
       <LiveDemo url={siteUrl} titulo="IANCONIA" alto="h-[520px] md:h-[640px]" pantallaCompleta={false} />
 
       <Reveal as="section" className="mt-24 md:mt-28">
-        <div className="reveal-item glass grid gap-8 rounded-[1.75rem] p-6 md:p-10 lg:grid-cols-[0.85fr_1.4fr] lg:items-center">
+        <div className="reveal-item grid gap-8 border-y border-fg py-8 md:py-10 lg:grid-cols-[0.85fr_1.4fr] lg:items-center">
           <div>
-            <p className="text-sm font-medium text-strong">Ingeniería de datos</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
               Noticias relevantes, sin trabajo manual
             </h2>
             <p className="mt-5 text-sm leading-7 text-muted md:text-base">
@@ -126,7 +125,7 @@ export default function BlogPersonal() {
                 ["12 h", "entre ejecuciones"],
                 ["URL", "deduplicación automática"],
               ].map(([valor, etiqueta]) => (
-                <div key={etiqueta} className="rounded-2xl bg-fg p-5 text-bg">
+                <div key={etiqueta} className="bg-fg p-5 text-bg">
                   <dt className="sr-only">{etiqueta}</dt>
                   <dd>
                     <span className="block text-3xl font-semibold tracking-tight text-accent">{valor}</span>
@@ -138,7 +137,7 @@ export default function BlogPersonal() {
             <ol className="mt-4 flex flex-wrap items-center gap-2 text-xs font-medium" aria-label="Etapas del pipeline">
               {etapas.map((etapa, i) => (
                 <li key={etapa} className="flex items-center gap-2">
-                  <span className="glass-soft rounded-full px-3 py-1.5">{etapa}</span>
+                  <span className="border border-fg/15 px-3 py-1.5">{etapa}</span>
                   {i < etapas.length - 1 && <span aria-hidden="true" className="text-muted">→</span>}
                 </li>
               ))}

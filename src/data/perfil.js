@@ -106,4 +106,8 @@ export const stack = [
     area: "Cloud / DevOps",
     items: ["Docker", "Terraform", "AWS", "GitHub Actions", "Vercel", "Render", "Railway", "Git"],
   },
+  {
+    area: "Marketing digital",
+    items: ["Meta Ads", "Google Ads", "SEO"],
+  },
 ];

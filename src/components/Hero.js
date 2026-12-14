@@ -4,7 +4,9 @@ import {
   SiDocker,
   SiFastapi,
   SiGithubactions,
+  SiGoogleads,
   SiGrafana,
+  SiMeta,
   SiNextdotjs,
   SiPandas,
   SiPostgresql,
@@ -32,6 +34,8 @@ const TECNOLOGIAS = [
   ["Supabase", SiSupabase],
   ["Scikit-learn", SiScikitlearn],
   ["Pandas", SiPandas],
+  ["Meta Ads", SiMeta],
+  ["Google Ads", SiGoogleads],
 ];
 
 /**
